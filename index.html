@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#082b5c">
+  <meta name="description" content="Bedford On Tour — an independent Bedford Town FC fan page following the Eagles home and away.">
+  <title>Bedford On Tour | Bedford Town FC Fans</title>
+  <style>
+    :root {
+      --navy: #082b5c;
+      --blue: #1264bd;
+      --pale: #eaf3ff;
+      --ink: #10213a;
+      --muted: #61718a;
+      --white: #fff;
+      --line: #dce6f2;
+      --shadow: 0 18px 50px rgba(8,43,92,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { background: var(--navy); color: #dceaff; font-size: .82rem; padding: 8px 0; }
+    .topbar .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 78px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:900; letter-spacing:-.04em; color:var(--navy); font-size:1.18rem; }
+    .crest { width:42px; height:46px; display:grid; place-items:center; color:white; font-size:1.1rem; font-weight:900; background:linear-gradient(145deg,var(--blue),var(--navy)); clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%); }
+    .brand small { display:block; color:var(--muted); font-size:.62rem; letter-spacing:.13em; font-weight:800; }
+    .links { display:flex; align-items:center; gap:25px; font-size:.92rem; font-weight:750; color:#34445c; }
+    .links a:hover { color:var(--blue); }
+    .menu-btn { display:none; border:0; background:var(--pale); color:var(--navy); border-radius:12px; padding:10px 13px; font-size:1.2rem; }
+    .hero { position:relative; overflow:hidden; color:white; background: radial-gradient(circle at 78% 20%, rgba(45,130,220,.55), transparent 28%), linear-gradient(120deg,#061c3b 0%,#0a3d7c 62%,#1264bd 100%); }
+    .hero:after { content:""; position:absolute; width:480px; height:480px; border:1px solid rgba(255,255,255,.15); border-radius:50%; right:-130px; bottom:-280px; box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025); }
+    .hero-inner { position:relative; z-index:1; min-height:510px; display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:30px; padding-top:70px; padding-bottom:70px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.18em; font-weight:850; font-size:.75rem; color:#b9d8ff; }
+    h1 { margin:14px 0 18px; font-size:clamp(2.8rem,7vw,5.6rem); line-height:.98; letter-spacing:-.065em; }
+    h1 span { color:#a9d2ff; }
+    .hero p { max-width:570px; color:#e0edff; font-size:1.08rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 20px; border-radius:12px; font-weight:850; border:1px solid transparent; transition:transform .2s,background .2s; }
+    .btn:hover { transform:translateY(-3px); }
+    .btn-light { background:#fff; color:var(--navy); }
+    .btn-outline { border-color:rgba(255,255,255,.45); color:#fff; }
+    .hero-card { justify-self:end; width:min(100%,350px); aspect-ratio:4/4.4; border:1px solid rgba(255,255,255,.25); border-radius:28px; padding:18px; background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.04)); box-shadow:0 28px 70px rgba(0,0,0,.22); transform:rotate(2deg); }
+    .hero-card-inner { height:100%; border-radius:19px; display:flex; flex-direction:column; justify-content:space-between; padding:22px; background:linear-gradient(145deg,rgba(5,24,52,.2),rgba(5,24,52,.72)), url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=85') center/cover; }
+    .hero-card .big { font-size:3.2rem; font-weight:950; line-height:1; letter-spacing:-.07em; }
+    .hero-card .sub { font-weight:850; letter-spacing:.16em; font-size:.72rem; }
+    section { padding:82px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:30px; }
+    .kicker { color:var(--blue); text-transform:uppercase; letter-spacing:.16em; font-weight:900; font-size:.72rem; }
+    h2 { color:var(--navy); font-size:clamp(2rem,4vw,3rem); line-height:1.05; letter-spacing:-.05em; margin:8px 0 0; }
+    .section-head p { color:var(--muted); max-width:420px; margin:0; }
+    .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .feature { border:1px solid var(--line); border-radius:20px; padding:25px; background:white; box-shadow:0 8px 28px rgba(8,43,92,.045); transition:transform .25s,box-shadow .25s; }
+    .feature:hover { transform:translateY(-6px); box-shadow:var(--shadow); }
+    .icon { width:46px; height:46px; display:grid; place-items:center; border-radius:14px; background:var(--pale); color:var(--blue); font-size:1.35rem; }
+    .feature h3 { color:var(--navy); margin:18px 0 7px; font-size:1.15rem; }
+    .feature p { color:var(--muted); margin:0; font-size:.94rem; }
+    .blue-band { background:var(--pale); }
+    .match-panel { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .match-card { background:white; border:1px solid #d8e6f7; border-radius:20px; padding:25px; }
+    .match-card .label { color:var(--blue); font-size:.72rem; letter-spacing:.13em; font-weight:900; text-transform:uppercase; }
+    .match-card h3 { color:var(--navy); font-size:1.35rem; margin:10px 0 4px; }
+    .match-card p { color:var(--muted); margin:0; }
+    .note { font-size:.8rem; color:var(--muted); margin-top:15px; }
+    .gallery { display:grid; grid-template-columns:1.25fr 1fr 1fr; grid-auto-rows:210px; gap:14px; }
+    .gallery figure { margin:0; border-radius:18px; overflow:hidden; position:relative; background:linear-gradient(135deg,#0b3267,#3f8bd8); }
+    .gallery figure:first-child { grid-row:span 2; }
+    .gallery img { width:100%; height:100%; object-fit:cover; transition:transform .45s; }
+    .gallery figure:hover img { transform:scale(1.06); }
+    .gallery figcaption { position:absolute; inset:auto 0 0; padding:35px 16px 14px; color:white; font-weight:850; background:linear-gradient(transparent,rgba(0,20,48,.8)); }
+    .about { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+    .about-art { min-height:330px; border-radius:24px; background:linear-gradient(140deg,rgba(5,31,69,.1),rgba(5,31,69,.35)),url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=85') center/cover; box-shadow:var(--shadow); }
+    .about p { color:var(--muted); }
+    .contact { background:var(--navy); color:white; }
+    .contact h2 { color:white; }
+    .contact p { color:#d5e6fb; max-width:620px; }
+    .contact-row { display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; }
+    footer { background:#061a35; color:#b8cbe2; padding:25px 0; font-size:.85rem; }
+    footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .social-links { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+    .social-links a { display:inline-flex; align-items:center; justify-content:center; padding:8px 13px; border:1px solid rgba(184,203,226,.35); border-radius:999px; color:#fff; font-weight:800; transition:background .2s,border-color .2s,transform .2s; }
+    .social-links a:hover { background:#1264bd; border-color:#1264bd; transform:translateY(-2px); }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .65s ease,transform .65s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    @media (prefers-reduced-motion: reduce) { *,*:before,*:after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } .reveal {opacity:1;transform:none;} }
+    @media(max-width:760px) {
+      .wrap { width:min(100% - 32px,1120px); }
+      .menu-btn { display:block; }
+      .links { display:none; position:absolute; top:78px; left:0; right:0; padding:18px 22px 22px; background:white; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:15px; }
+      .links.open { display:flex; }
+      .hero-inner { grid-template-columns:1fr; padding-top:58px; padding-bottom:55px; }
+      .hero-card { justify-self:start; width:min(78%,300px); aspect-ratio:4/3.6; }
+      .section-head { display:block; }
+      .section-head p { margin-top:12px; }
+      .feature-grid,.match-panel,.about { grid-template-columns:1fr; }
+      section { padding:62px 0; }
+      .gallery { grid-template-columns:1fr 1fr; grid-auto-rows:155px; }
+      .gallery figure:first-child { grid-row:span 2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><span>INDEPENDENT BEDFORD TOWN FC FAN PAGE</span><span>HOME & AWAY WITH THE EAGLES</span></div></div>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="crest">BT</span><span>BEDFORD ON TOUR<small>THE EAGLES • HOME & AWAY</small></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <div class="links" id="navLinks">
+        <a href="#home">Home</a><a href="#matchday">Matchday</a><a href="#awaydays">Away days</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div class="reveal">
+          <div class="eyebrow">Bedford Town supporters • National League North</div>
+          <h1>BEDFORD<br><span>ON TOUR.</span></h1>
+          <p>Following the Eagles, home and away. Matchdays, away days, photos and the stories from the terraces — all in one place.</p>
+          <div class="actions"><a class="btn btn-light" href="#awaydays">Explore away days</a><a class="btn btn-outline" href="#gallery">View the gallery</a></div>
+        </div>
+        <div class="hero-card reveal" aria-label="Football stadium image">
+          <div class="hero-card-inner"><div class="sub">BEDFORD TOWN FC</div><div><div class="big">BTFC</div><div class="sub">ONE TOWN. ONE TEAM.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="matchday">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">The latest from the terraces</div><h2>Matchday central.</h2></div><p>Keep supporters up to date with the next game, recent results and matchday news. Add confirmed details when you have them.</p></div>
+        <div class="match-panel">
+          <article class="match-card reveal"><div class="label">Next fixture</div><h3>Add the next Bedford Town fixture</h3><p>Opponent • Date • Kick-off • Venue</p><p class="note">Edit this card in index.html when the fixture is confirmed.</p></article>
+          <article class="match-card reveal"><div class="label">Latest result</div><h3>Add the latest score</h3><p>Bedford Town • Opponent • Competition</p><p class="note">Keep this section updated after each match.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="blue-band" id="awaydays">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">The journey is part of it</div><h2>Away days.</h2></div><p>Ground guides, travel notes and memories from following Bedford Town across the country.</p></div>
+        <div class="feature-grid">
+          <article class="feature reveal"><div class="icon">🚌</div><h3>On the road</h3><p>Share travel plans, journey times and useful information for fellow supporters.</p></article>
+          <article class="feature reveal"><div class="icon">🏟️</div><h3>Ground guides</h3><p>Add notes about away grounds, facilities, food and the matchday experience.</p></article>
+          <article class="feature reveal"><div class="icon">📸</div><h3>Tour memories</h3><p>Collect the photos and moments that make every away day memorable.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">The fans. The grounds. The memories.</div><h2>Photo gallery.</h2></div><p>These are starter images. Replace them with your own Bedford Town and Bedford On Tour photos.</p></div>
+        <div class="gallery reveal">
+          <figure><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1000&q=85" alt="Football stadium"><figcaption>Matchday atmosphere</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=700&q=85" alt="Football pitch"><figcaption>Under the lights</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=700&q=85" alt="Football on the pitch"><figcaption>Game time</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=700&q=85" alt="Football action"><figcaption>On the pitch</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=700&q=85" alt="Football stadium crowd"><figcaption>Football culture</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="blue-band">
+      <div class="wrap about">
+        <div class="about-art reveal" role="img" aria-label="Football stadium"></div>
+        <div class="reveal"><div class="kicker">Who we are</div><h2>For the love of the town.</h2><p>Bedford On Tour is an independent fan page following Bedford Town FC — sharing the matchday buzz, away-day adventures and the people who make supporting the Eagles special.</p><p>This is a supporters' page and is not an official Bedford Town FC website.</p><a class="btn btn-light" style="background:var(--navy);color:white" href="#contact">Get in touch</a></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-row">
+        <div><div class="kicker" style="color:#a9d2ff">Get involved</div><h2>Got a photo or a story?</h2><p>Want to share an away-day photo, send in a match report or get in touch with Bedford On Tour? Add your preferred contact details here.</p></div>
+        <a class="btn btn-light" href="mailto:">Email Bedford On Tour</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Bedford On Tour</span>
+      <nav class="social-links" aria-label="Bedford On Tour social media">
+        <a href="https://x.com/bedfordontour?s=11" target="_blank" rel="noopener noreferrer" aria-label="Follow Bedford On Tour on X">X</a>
+        <a href="https://www.instagram.com/bedfordontour?avpt=NHo0ZHRzMm9pZDNi&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Follow Bedford On Tour on Instagram">Instagram</a>
+        <a href="https://www.facebook.com/share/1F8M363Nti/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Follow Bedford On Tour on Facebook">Facebook</a>
+      </nav>
+      <span>Independent Bedford Town FC fan page • Up the Eagles!</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
